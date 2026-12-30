@@ -1,0 +1,506 @@
+/* Catalogo case d’aste, verificato il 30 dicembre 2026.
+ * venues: luoghi fisici; hours:null significa che la visita NON è confermata.
+ * events: mostre con date pubblicate; occurrences contiene solo orari DI VISITA.
+ * preview:true identifica le esposizioni pre-asta, non l’asta stessa.
+ * Non confondere costi di acquisto, orari degli uffici e ingresso alle mostre.
+ * Fonti ufficiali: sourceUrl e calendarUrl in ciascuna scheda.
+ * Aggiunte personali: custom-catalog.js (guida nel README).
+ */
+window.PCM_AUCTION_DATA = {
+  checked: "2026-12-30",
+  venues: [
+    {
+      id: "auction-drouot",
+      kind: "venue",
+      type: "auction",
+      name: "Hôtel Drouot",
+      theme: "classical",
+      themes: ["modern", "photo", "history", "design"],
+      address: "9 rue Drouot 75009 Paris",
+      lat: 48.873092,
+      lon: 2.340389,
+      website: "https://drouot.com/fr/hotel-drouot",
+      calendarUrl: "https://drouot.com/fr/expositions",
+      description:
+        "Dipinti, sculture, mobili, disegni, stampe, libri, arti asiatiche e oggetti d’arte. Numerose sale indipendenti.",
+      generalHours:
+        "Orari variabili; riapertura annunciata il 7 gennaio 2027 alle 17:00.",
+      hours: null,
+      price: {
+        codes: ["free"],
+        note: "Ingresso libero alle esposizioni (non equivale a visita disponibile ogni giorno).",
+        source: "https://drouot.com/fr/hotel-drouot",
+        checked: "2026-12-30",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://drouot.com/fr/hotel-drouot",
+      coordinateSource: "IGN / BAN · indirizzo",
+      closures: [["2026-12-30", "2027-01-06"]],
+      viewingNote:
+        "L’accesso è libero durante le aperture. La programmazione e gli orari delle singole sale variano.",
+    },
+    {
+      id: "auction-christies",
+      kind: "venue",
+      type: "auction",
+      name: "Christie’s Paris",
+      theme: "classical",
+      themes: ["modern", "design", "photo", "history"],
+      address: "9 avenue Matignon 75008 Paris",
+      lat: 48.870071,
+      lon: 2.311794,
+      website: "https://www.christies.com/en/locations/paris",
+      calendarUrl: "https://www.christies.com/en/events/what-is-on-in-paris",
+      description:
+        "Arte antica, moderna, contemporanea, moda, arti decorative.",
+      generalHours:
+        "Sede: lun–ven 10–18; consultare le singole esposizioni e le aperture nel fine settimana.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.christies.com/en/locations/paris",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-sothebys",
+      kind: "venue",
+      type: "auction",
+      name: "Sotheby’s Paris",
+      theme: "modern",
+      themes: ["classical", "design", "photo", "history"],
+      address: "83 rue du Faubourg Saint-Honoré 75008 Paris",
+      lat: 48.871765,
+      lon: 2.313856,
+      website: "https://www.sothebys.com/fr/a-propos/adresses/paris",
+      calendarUrl: "https://www.sothebys.com/en/calendar",
+      description:
+        "Maestri antichi, impressionismo, arte moderna, contemporanea e asiatica, design.",
+      generalHours:
+        "Lun–ven 10–18; durante le esposizioni anche sab 11–19 e dom 14–18.",
+      hours: null,
+      price: {
+        codes: ["free"],
+        note: "Ingresso libero alle esposizioni (non equivale a visita disponibile ogni giorno).",
+        source:
+          "https://help.sothebys.com/fr/support/solutions/articles/44002297461-puis-je-voir-l-oeuvre-en-personne-avant-la-vente-",
+        checked: "2026-12-30",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.sothebys.com/fr/a-propos/adresses/paris",
+      coordinateSource: "IGN / BAN · indirizzo",
+      closures: [["2026-12-24", "2027-01-03"]],
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-artcurial",
+      kind: "venue",
+      type: "auction",
+      name: "Artcurial",
+      theme: "modern",
+      themes: ["classical", "design", "photo", "history"],
+      address: "7 rond-point des Champs-Élysées Marcel Dassault 75008 Paris",
+      lat: 48.868738,
+      lon: 2.309011,
+      website: "https://www.artcurial.com/contacts",
+      calendarUrl: "https://www.artcurial.com/en/schedule-auctions-sales",
+      description: "Belle arti, design, fumetto, fotografia e collezionismo.",
+      generalHours:
+        "Esposizioni: lun–ven 11–18 e alcuni fine settimana; verificare il calendario.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.artcurial.com/contacts",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-piasa",
+      kind: "venue",
+      type: "auction",
+      name: "PIASA",
+      theme: "design",
+      themes: ["modern", "classical"],
+      address: "54 rue de Monceau 75008 Paris",
+      lat: 48.878113,
+      lon: 2.311709,
+      website: "https://www.piasa.fr/fr/a-propos",
+      calendarUrl: "https://www.piasa.fr/fr/ventes-a-venir",
+      description:
+        "Design XX–XXI secolo, arti decorative, arte moderna e contemporanea. Nuova sede da settembre 2026.",
+      generalHours: "Orari pubblicati per singola esposizione.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.piasa.fr/fr/a-propos",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-bonhams",
+      kind: "venue",
+      type: "auction",
+      name: "Bonhams Cornette de Saint Cyr",
+      theme: "modern",
+      themes: ["classical", "design", "history"],
+      address: "6 avenue Hoche 75008 Paris",
+      lat: 48.877442,
+      lon: 2.303342,
+      website: "https://www.bonhams.com/",
+      calendarUrl: "https://www.bonhams.com/",
+      description:
+        "Arte impressionista, moderna e contemporanea; arti decorative, collezionismo.",
+      generalHours: "Consultare l’orario di esposizione della vendita (Paris).",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.bonhams.com/",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-ader",
+      kind: "venue",
+      type: "auction",
+      name: "Ader – Salle des ventes Favart",
+      theme: "classical",
+      themes: ["modern", "photo", "history", "design"],
+      address: "3 rue Favart 75002 Paris",
+      lat: 48.87087,
+      lon: 2.338065,
+      website:
+        "https://ader-paris.fr/v/185306-collection-anne-et-arsene-bonafous-murat-estampes-anciennes?page=6&tab=info",
+      calendarUrl: "https://ader-paris.fr/prochaines-ventes",
+      description:
+        "Stampe e disegni, dipinti, libri, antiquariato. Altre esposizioni Ader si tengono a Drouot: controllare la sede.",
+      generalHours: "Orari per singola esposizione.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl:
+        "https://ader-paris.fr/v/185306-collection-anne-et-arsene-bonafous-murat-estampes-anciennes?page=6&tab=info",
+      coordinateSource:
+        "IGN / BAN · centro della strada, posizione approssimativa",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-debaecque",
+      kind: "venue",
+      type: "auction",
+      name: "De Baecque & Associés – Paris",
+      theme: "classical",
+      themes: ["modern", "design", "history"],
+      address: "132 boulevard Raspail 75006 Paris",
+      lat: 48.842753,
+      lon: 2.329138,
+      website: "https://www.debaecque.fr/presentation-etude",
+      calendarUrl: "https://www.debaecque.fr/ventes-a-venir?location=paris",
+      description:
+        "Arte antica, arte moderna, oggetti d’arte e arti asiatiche.",
+      generalHours: "Verificare calendario e luogo effettivo della mostra.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.debaecque.fr/presentation-etude",
+      coordinateSource: "IGN / BAN · indirizzo",
+      closures: [["2026-12-24", "2027-01-03"]],
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-rossini",
+      kind: "venue",
+      type: "auction",
+      name: "Salle Rossini",
+      theme: "modern",
+      themes: ["classical", "photo", "design", "history"],
+      address: "7 rue Rossini 75009 Paris",
+      lat: 48.872858,
+      lon: 2.340114,
+      website: "https://www.rossini.fr/salle-des-ventes",
+      calendarUrl: "https://www.rossini.fr/ventes-a-venir",
+      description:
+        "Dipinti, stampe, fotografie, arti decorative, moda e collezionismo.",
+      generalHours:
+        "Visite nei giorni di esposizione; controllare date e orari.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.rossini.fr/salle-des-ventes",
+      coordinateSource: "IGN / BAN · indirizzo",
+      closures: [["2026-12-23", "2027-01-03"]],
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-tajan",
+      kind: "venue",
+      type: "auction",
+      name: "Espace Tajan",
+      theme: "design",
+      themes: ["modern", "classical", "history"],
+      address: "37 rue des Mathurins 75008 Paris",
+      lat: 48.873234,
+      lon: 2.324705,
+      website: "https://www.tajan.com/fr/locations",
+      calendarUrl: "https://www.tajan.com/",
+      description:
+        "Arte moderna, contemporanea, antica, design e arti asiatiche.",
+      generalHours:
+        "Orari specifici pubblicati nella sezione Exposition della vendita.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.tajan.com/fr/locations",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-osenat",
+      kind: "venue",
+      type: "auction",
+      name: "Osenat – Galerie de Breteuil",
+      theme: "history",
+      themes: ["classical", "modern", "design"],
+      address: "66 avenue de Breteuil 75007 Paris",
+      lat: 48.848577,
+      lon: 2.311285,
+      website: "https://www.osenat.com/paris",
+      calendarUrl: "https://www.osenat.com/",
+      description:
+        "Luogo di vendita con arti decorative, collezionismo e oggetti storici; verificare la presenza di esposizioni.",
+      generalHours:
+        "Orari della sede non equivalgono alle visite delle esposizioni.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.osenat.com/paris",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+    {
+      id: "auction-aguttes",
+      kind: "venue",
+      type: "auction",
+      name: "Aguttes – Neuilly-sur-Seine",
+      theme: "classical",
+      themes: ["modern", "design", "history"],
+      address: "164 bis avenue Charles de Gaulle 92200 Neuilly-sur-Seine",
+      lat: 48.884871,
+      lon: 2.261093,
+      website: "https://www.aguttes.com/nos-bureaux/neuilly-sur-seine",
+      calendarUrl: "https://www.aguttes.com/",
+      description:
+        "Arte antica, moderna, oggetti d’arte e collezionismo; sede fuori Parigi, rilevante se nel raggio.",
+      generalHours: "Orari delle visite secondo il calendario della vendita.",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      source: "Sito ufficiale della casa d’aste",
+      sourceUrl: "https://www.aguttes.com/nos-bureaux/neuilly-sur-seine",
+      coordinateSource: "IGN / BAN · indirizzo",
+      viewingNote:
+        "Non usare gli orari degli uffici per decidere una visita: consultare le date e gli orari delle esposizioni pubbliche.",
+    },
+  ],
+  events: [
+    {
+      id: "auction-expo-drouot-classique-20270121",
+      kind: "event",
+      type: "auction",
+      preview: true,
+      name: "Classique – esposizione pubblica",
+      theme: "classical",
+      venue: "Hôtel Drouot",
+      address: "9 rue Drouot 75009 Paris",
+      lat: 48.873092,
+      lon: 2.340389,
+      website: "https://www.drouot-estimations.com/v/189906-classique",
+      sourceUrl: "https://www.drouot-estimations.com/v/189906-classique",
+      calendarUrl: "https://drouot.com/fr/expositions",
+      source: "Programma ufficiale di Hôtel Drouot",
+      description:
+        "Drouot Estimations, sala 6. Visione dei lotti prima della vendita del 22 gennaio.",
+      to: "2027-01-22",
+      hours: {
+        occurrences: [
+          ["2027-01-21T11:00:00+01:00", "2027-01-21T20:00:00+01:00"],
+          ["2027-01-22T11:00:00+01:00", "2027-01-22T12:00:00+01:00"],
+        ],
+        source: "https://www.drouot-estimations.com/v/189906-classique",
+      },
+      price: {
+        codes: ["free"],
+        note: "Ingresso libero alle esposizioni (non equivale a visita disponibile ogni giorno).",
+        source: "https://drouot.com/fr/hotel-drouot",
+        checked: "2026-12-30",
+      },
+      viewingNote:
+        "Gli orari indicati sono quelli dell’esposizione, non dell’asta.",
+      from: "2027-01-21",
+    },
+    {
+      id: "auction-expo-christies-outremonde-20270113",
+      kind: "event",
+      type: "auction",
+      preview: false,
+      name: "Outremonde – Claire Lindner",
+      theme: "modern",
+      venue: "Christie’s Paris",
+      address: "9 avenue Matignon 75008 Paris",
+      lat: 48.870071,
+      lon: 2.311794,
+      website: "https://www.christies.com/en/events/what-is-on-in-paris",
+      sourceUrl: "https://www.christies.com/en/events/what-is-on-in-paris",
+      calendarUrl: "https://www.christies.com/en/events/what-is-on-in-paris",
+      source: "Programma ufficiale di Christie’s Paris",
+      description:
+        "Sculture realizzate durante la residenza artistica alla Manufacture nationale de Sèvres.",
+      to: "2027-01-17",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      viewingNote:
+        "Orari di visita non pubblicati nella fonte consultata: verificare prima di partire.",
+      from: "2027-01-13",
+    },
+    {
+      id: "auction-expo-christies-sultana-20270114",
+      kind: "event",
+      type: "auction",
+      preview: false,
+      name: "25 Years of Furniture – Francis Sultana",
+      theme: "design",
+      venue: "Christie’s Paris",
+      address: "9 avenue Matignon 75008 Paris",
+      lat: 48.870071,
+      lon: 2.311794,
+      website: "https://www.christies.com/en/events/what-is-on-in-paris",
+      sourceUrl: "https://www.christies.com/en/events/what-is-on-in-paris",
+      calendarUrl: "https://www.christies.com/en/events/what-is-on-in-paris",
+      source: "Programma ufficiale di Christie’s Paris",
+      description: "Venticinque anni di design del mobile.",
+      to: "2027-01-19",
+      hours: null,
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      viewingNote:
+        "Orari di visita non pubblicati nella fonte consultata: verificare prima di partire.",
+      from: "2027-01-14",
+    },
+    {
+      id: "auction-expo-ader-cadres-20270121",
+      kind: "event",
+      type: "auction",
+      preview: true,
+      name: "Cadres anciens et modernes – Ader",
+      theme: "design",
+      venue: "Hôtel Drouot",
+      address: "9 rue Drouot 75009 Paris",
+      lat: 48.873092,
+      lon: 2.340389,
+      website:
+        "https://ader-paris.fr/v/189364-cadres-anciens-et-modernes?tab=info",
+      sourceUrl:
+        "https://ader-paris.fr/v/189364-cadres-anciens-et-modernes?tab=info",
+      calendarUrl: "https://drouot.com/fr/expositions",
+      source: "Programma ufficiale di Hôtel Drouot",
+      description: "Cornici antiche e moderne, sale 1 e 7 dell’Hôtel Drouot.",
+      to: "2027-01-22",
+      hours: {
+        occurrences: [
+          ["2027-01-21T11:00:00+01:00", "2027-01-21T20:00:00+01:00"],
+          ["2027-01-22T11:00:00+01:00", "2027-01-22T12:00:00+01:00"],
+        ],
+        source:
+          "https://ader-paris.fr/v/189364-cadres-anciens-et-modernes?tab=info",
+      },
+      price: {
+        codes: ["free"],
+        note: "Ingresso libero alle esposizioni (non equivale a visita disponibile ogni giorno).",
+        source: "https://drouot.com/fr/hotel-drouot",
+        checked: "2026-12-30",
+      },
+      viewingNote:
+        "Gli orari indicati sono quelli dell’esposizione, non dell’asta.",
+      from: "2027-01-21",
+    },
+    {
+      id: "auction-expo-ader-ordres-20270126",
+      kind: "event",
+      type: "auction",
+      preview: true,
+      name: "Ordres de chevalerie et décorations",
+      theme: "history",
+      venue: "Ader – Salle des ventes Favart",
+      address: "3 rue Favart 75002 Paris",
+      lat: 48.87087,
+      lon: 2.338065,
+      website:
+        "https://ader-paris.fr/v/186752-ordres-de-chevalerie-et-decorations",
+      sourceUrl:
+        "https://ader-paris.fr/v/186752-ordres-de-chevalerie-et-decorations",
+      calendarUrl: "https://ader-paris.fr/prochaines-ventes",
+      source: "Programma ufficiale di Ader – Salle des ventes Favart",
+      description:
+        "Ordini cavallereschi e decorazioni storiche, mostra pubblica nella sala Favart.",
+      to: "2027-01-27",
+      hours: {
+        occurrences: [
+          ["2027-01-26T11:00:00+01:00", "2027-01-26T18:00:00+01:00"],
+          ["2027-01-27T10:00:00+01:00", "2027-01-27T12:00:00+01:00"],
+        ],
+        source:
+          "https://ader-paris.fr/v/186752-ordres-de-chevalerie-et-decorations",
+      },
+      price: {
+        codes: ["unknown"],
+        note: "Accesso e tariffa dell’esposizione da verificare; i costi di acquisto all’asta non sono tariffe d’ingresso.",
+      },
+      viewingNote:
+        "Gli orari indicati sono quelli dell’esposizione, non dell’asta.",
+      from: "2027-01-26",
+    },
+  ],
+};

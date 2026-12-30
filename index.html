@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>Paris Culture Map — Musei, gallerie e mostre</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="./" aria-label="Paris Culture Map"
+        ><span class="brand-mark">P</span
+        ><span
+          >Paris<span class="brand-accent">Culture</span
+          ><small>MAP</small></span
+        ></a
+      >
+      <div class="header-right">
+        <span class="status-dot"></span
+        ><span id="sourceStatus" role="status">Catalogo iniziale</span
+        ><button class="outline small" id="refresh" type="button">
+          ↻ Aggiorna dati
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="kicker">PARIGI, DA ESPLORARE</p>
+          <h1>La cultura è <em>dietro l’angolo.</em></h1>
+          <p>
+            Scopri musei, gallerie e mostre vicine a te, nell’orario che hai a
+            disposizione.
+          </p>
+        </div>
+        <a class="intro-link" href="#sources">Come funziona <span>↘</span></a>
+      </section>
+      <section class="search-panel" aria-label="Organizza la tua visita">
+        <div class="field location">
+          <label for="location">Punto di partenza</label>
+          <div class="location-input">
+            <input
+              id="location"
+              autocomplete="off"
+              placeholder="Indirizzo, metro, luogo"
+              value="Hôtel de Ville, Paris"
+            /><button
+              type="button"
+              class="location-button"
+              id="gps"
+              title="Usa la tua posizione"
+              aria-label="Usa la tua posizione"
+            >
+              ⌖
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="date">Giorno</label
+          ><input id="date" type="date" required />
+        </div>
+        <div class="field">
+          <label for="time">Ora di partenza (Parigi)</label
+          ><input id="time" type="time" required />
+        </div>
+        <div class="field">
+          <label for="duration">Tempo disponibile</label
+          ><select id="duration">
+            <option value="30">30 min</option>
+            <option value="60">1 ora</option>
+            <option value="90" selected>1 h 30</option>
+            <option value="120">2 ore</option>
+            <option value="180">3 ore</option>
+            <option value="240">4 ore</option>
+            <option value="480">8 ore</option>
+          </select>
+        </div>
+        <button id="search" class="primary" type="button">
+          Esplora la zona <span>→</span>
+        </button>
+      </section>
+      <p id="searchFeedback" class="search-feedback" role="status"></p>
+      <section class="explorer">
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <div>
+              <p class="kicker">SCOPRI</p>
+              <h2 id="resultTitle">Nei dintorni</h2>
+            </div>
+            <span class="count" id="count">0</span>
+          </div>
+          <div
+            class="view-switch"
+            role="group"
+            aria-label="Selezione contenuti"
+          >
+            <button type="button" data-view="all" class="active">Tutto</button
+            ><button type="button" data-view="venues">Luoghi</button
+            ><button type="button" data-view="galleries">Gallerie</button
+            ><button type="button" data-view="events">Mostre</button>
+            <button type="button" data-view="auctions">Case d’aste</button>
+          </div>
+          <button id="galleryCount" type="button" class="gallery-count">
+            Gallerie nel raggio · mostra tutte ↗
+          </button>
+          <button
+            id="auctionCount"
+            type="button"
+            class="gallery-count auction-count"
+          >
+            Case d’aste nel raggio · mostra tutte ↗
+          </button>
+          <div class="filters">
+            <div class="filter">
+              <label for="theme">Tema</label
+              ><select id="theme">
+                <option value="all">Tutti i temi</option>
+                <option value="classical">Arte antica e classica</option>
+                <option value="modern">Moderno e contemporaneo</option>
+                <option value="photo">Fotografia</option>
+                <option value="history">Storia e archeologia</option>
+                <option value="design">Moda e design</option>
+                <option value="architecture">Architettura</option>
+                <option value="science">Scienza e tecnica</option>
+                <option value="artbrut">Art brut</option>
+                <option value="other">Altri / non classificati</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="type">Tipo di luogo</label
+              ><select id="type">
+                <option value="all">Tutti i luoghi</option>
+                <option value="museum">Musei</option>
+                <option value="gallery">Gallerie</option>
+                <option value="auction">Case d’aste</option>
+                <option value="arts">Centri e altri spazi</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="price">Ingresso</label
+              ><select id="price">
+                <option value="all">Tutte le tariffe</option>
+                <option value="free">Gratis per tutti</option>
+                <option value="jobfree">Gratis per disoccupati</option>
+                <option value="jobreduced">Ridotto per disoccupati</option>
+                <option value="affordable">Tutte le agevolazioni</option>
+                <option value="paid">A pagamento</option>
+                <option value="unknown">Non verificato</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="open">Orario</label
+              ><select id="open">
+                <option value="all">Tutti (anche da verificare)</option>
+                <option value="possible" selected>
+                  Visitabili secondo gli orari
+                </option>
+                <option value="open">Aperti all’arrivo stimato</option>
+                <option value="unknown">Orario non verificato</option>
+              </select>
+            </div>
+            <div class="filter radius">
+              <label for="radius"
+                >Raggio dal punto di partenza
+                <output id="radiusValue">3 km</output></label
+              ><input
+                type="range"
+                min="0.5"
+                max="12"
+                step=".5"
+                value="3"
+                id="radius"
+              />
+            </div>
+            <div class="filter">
+              <label for="minimum">Visita minima</label
+              ><select id="minimum">
+                <option value="15">15 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">1 ora</option>
+              </select>
+            </div>
+          </div>
+          <div class="list-tools">
+            <label for="sort">Ordina</label
+            ><select id="sort">
+              <option value="distance">Più vicini</option>
+              <option value="time">Più tempo per visitare</option>
+              <option value="closing">Chiusura imminente</option>
+              <option value="name">Nome</option></select
+            ><button class="link-button" id="reset" type="button">
+              Azzera
+            </button>
+          </div>
+          <div id="results" class="results" aria-live="polite"></div>
+        </aside>
+        <section class="map-area" aria-label="Mappa">
+          <div id="map"></div>
+          <div id="mapFallback" class="map-fallback" hidden>
+            <div class="map-fallback-title">
+              Vista indicativa · senza cartografia
+            </div>
+            <div id="fallbackPins"></div>
+          </div>
+          <div class="map-toolbar">
+            <button id="pick" class="map-button" type="button">
+              ⌖ Scegli sulla mappa</button
+            ><button id="fit" class="map-button" type="button">
+              ↔ Tutti i risultati
+            </button>
+          </div>
+          <div class="map-legend">
+            <span><i class="dot origin"></i>Partenza</span
+            ><span><i class="dot museum"></i>Museo</span
+            ><span><i class="dot gallery"></i>Galleria</span
+            ><span><i class="dot auction"></i>Casa d’aste</span>
+            <span><i class="dot arts"></i>Spazio d’arte</span
+            ><span><i class="dot event"></i>Mostra</span>
+          </div>
+        </section>
+      </section>
+      <section class="notes" id="sources">
+        <div>
+          <h2>Informazioni e fonti</h2>
+          <p>
+            Il tempo a piedi è una stima indicativa basata sulla distanza in
+            linea d’aria, non un itinerario reale. Verifica eventuali chiusure
+            straordinarie, ultimo ingresso, prenotazioni e giustificativi sul
+            sito ufficiale.
+          </p>
+        </div>
+        <div>
+          <h3>Cataloghi e fonti</h3>
+          <div id="sourceDetails" class="source-details"></div>
+          <p>
+            <a
+              href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/information/"
+              target="_blank"
+              rel="noopener"
+              >Paris Data · Que faire à Paris ? ↗</a
+            ><br /><a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener"
+              >OpenStreetMap · ODbL ↗</a
+            ><br /><a
+              href="https://parismusees.paris.fr/fr/votre-visite/tarifs"
+              target="_blank"
+              rel="noopener"
+              >Paris Musées · tariffe ufficiali ↗</a
+            ><br /><a
+              href="https://parisgallerymap.com/galleries_az"
+              target="_blank"
+              rel="noopener"
+              >Paris Gallery Map · repertorio delle gallerie ↗</a
+            ><br /><a
+              href="https://www.comitedesgaleriesdart.com/galeries/?view=map"
+              target="_blank"
+              rel="noopener"
+              >Comité Professionnel des Galeries d’Art · annuario ↗</a
+            ><br /><a
+              href="https://parisjetaime.com/article/les-galeries-d-art-de-paris-a1031"
+              target="_blank"
+              rel="noopener"
+              >Paris je t’aime · gallerie e accesso gratuito ↗</a
+            ><br /><a
+              href="https://adresse.data.gouv.fr/"
+              target="_blank"
+              rel="noopener"
+              >IGN / Base Adresse Nationale · coordinate ↗</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Paris Culture Map</span
+      ><span>Un progetto indipendente per la cultura accessibile.</span
+      ><span>Orari di Parigi · Europe/Paris</span>
+    </footer>
+    <dialog id="detail">
+      <div class="dialog-inner">
+        <button id="closeDetail" class="close" aria-label="Chiudi scheda">
+          ×
+        </button>
+        <div id="detailContent"></div>
+      </div>
+    </dialog>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="gallery-catalog.js"></script>
+    <!-- Dati caricati prima del motore e del controller. -->
+    <script src="auction-catalog.js"></script>
+    <script src="custom-catalog.js"></script>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
